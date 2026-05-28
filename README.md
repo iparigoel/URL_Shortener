@@ -1,6 +1,6 @@
 # URL Shortener
 
-A simple and efficient URL Shortener built using Spring Boot and MongoDB. The application allows users to submit long URLs and receive unique UUID-based short URLs that redirect to the original link.
+A simple and efficient URL Shortener built using Spring Boot and MongoDB. The application allows users to submit long URLs and receive unique UUID-based short URLs. Users can also provide the short URL to retrieve the original long URL.
 
 ---
 
@@ -8,7 +8,7 @@ A simple and efficient URL Shortener built using Spring Boot and MongoDB. The ap
 
 * Generate short URLs from long URLs
 * UUID-based unique short link generation
-* Redirect short URLs to original URLs
+* Retrieve original URLs using short URLs
 * RESTful API architecture
 * Store URL mappings in MongoDB
 * Exception handling and validation
@@ -64,13 +64,19 @@ POST
 
 ---
 
-### Redirect to Original URL
+### Get Original URL
 
 ```http
 GET /{id}
 ```
 
-Redirects the user to the original long URL.
+### Response
+
+```json
+{
+  "originalUrl": "https://example.com/very/long/url"
+}
+```
 
 ---
 
@@ -82,7 +88,7 @@ Example document:
 {
   "id": "665a9c9f3f7b7c12d7a1",
   "originalUrl": "https://example.com",
-  "shortId": "abc123"
+  "shortUrl": "abc123"
 }
 ```
 
@@ -94,7 +100,7 @@ Example document:
 2. Backend generates a unique UUID-based short ID
 3. URL mapping is stored in MongoDB
 4. Short URL is returned to the user
-5. Visiting the short URL redirects to the original URL
+5. User provides the short URL to retrieve the original URL
 
 ---
 
@@ -104,6 +110,7 @@ Example document:
 
 ```bash
 git clone https://github.com/iparigoel/URL_Shortener
+cd url-shortener
 ```
 
 ### Configure MongoDB
@@ -129,9 +136,3 @@ mvn spring-boot:run
 * Click analytics
 * Authentication and user accounts
 * Rate limiting
-
----
-
-## Author
-
-Developed by Pari Goel
